@@ -1,4 +1,3 @@
-javascript
 let balance = Number(localStorage.getItem("walletBalance")) || 0;
 
 function showBalance() {
@@ -9,7 +8,7 @@ function showBalance() {
 function deposit() {
     let amount = Number(document.getElementById("amount").value);
 
-    if (amount <= 0 || !Number.isFinite(amount)) {
+    if (!Number.isFinite(amount) || amount <= 0) {
         showMessage("Please enter a valid amount!");
         return;
     }
@@ -19,16 +18,15 @@ function deposit() {
     localStorage.setItem("walletBalance", balance);
 
     showBalance();
-
     showMessage("Deposit successful!");
-    
+
     document.getElementById("amount").value = "";
 }
 
 function withdraw() {
     let amount = Number(document.getElementById("amount").value);
 
-    if (amount <= 0 || !Number.isFinite(amount)) {
+    if (!Number.isFinite(amount) || amount <= 0) {
         showMessage("Please enter a valid amount!");
         return;
     }
@@ -43,7 +41,6 @@ function withdraw() {
     localStorage.setItem("walletBalance", balance);
 
     showBalance();
-
     showMessage("Withdrawal successful!");
 
     document.getElementById("amount").value = "";
@@ -54,4 +51,3 @@ function showMessage(message) {
 }
 
 showBalance();
-```
