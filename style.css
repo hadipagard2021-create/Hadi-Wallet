@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -6,267 +7,548 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #080d14;
-    color: white;
+    background: #f2f3f5;
+    color: #242424;
     min-height: 100vh;
 }
 
-.main-container {
+.app {
     width: 100%;
-    max-width: 1100px;
+    max-width: 650px;
     margin: auto;
-    padding: 30px 25px;
+    padding: 25px 20px;
 }
 
 /* Header */
 
 header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding-bottom: 35px;
-    border-bottom: 1px solid #1d2935;
+    justify-content: space-between;
+    margin-bottom: 35px;
 }
 
-.logo {
+.brand {
     display: flex;
     align-items: center;
     gap: 12px;
 }
 
-.logo span {
-    background: #00e5a0;
-    color: #08120e;
-    padding: 12px 17px;
-    border-radius: 12px;
-    font-size: 23px;
+.brand-logo {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: #17191b;
+    color: #d7ad59;
+    font-size: 25px;
     font-weight: bold;
+    border: 2px solid #d7ad59;
 }
 
-.logo h2 {
-    font-size: 20px;
-    letter-spacing: 2px;
+.brand h2 {
+    font-size: 17px;
+    letter-spacing: 1.5px;
 }
 
-.status {
-    color: #00e5a0;
-    font-size: 13px;
+.brand small {
+    display: block;
+    margin-top: 5px;
+    font-size: 10px;
+    color: #888;
+    letter-spacing: 1px;
+}
+
+.online {
+    color: #08a879;
+    font-size: 12px;
 }
 
 /* Welcome */
 
 .welcome {
-    margin-top: 45px;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
 
 .welcome p {
-    color: #00e5a0;
-    margin-bottom: 12px;
+    color: #08a879;
+    margin-bottom: 8px;
 }
 
 .welcome h1 {
-    font-size: 35px;
-    margin-bottom: 10px;
+    font-size: 29px;
+    margin-bottom: 7px;
 }
 
 .welcome span {
-    color: #81909f;
-}
-
-/* Balance Card */
-
-.balance-card {
-    background: linear-gradient(135deg, #123d36, #071e2b, #14283b);
-    border: 1px solid #245b50;
-    border-radius: 22px;
-    padding: 35px;
-    min-height: 220px;
-    box-shadow: 0 15px 40px rgba(0, 229, 160, 0.08);
-    position: relative;
-    overflow: hidden;
-}
-
-.balance-card::after {
-    content: "";
-    position: absolute;
-    width: 200px;
-    height: 200px;
-    border: 1px solid rgba(0, 229, 160, 0.15);
-    border-radius: 50%;
-    right: -60px;
-    top: -70px;
-}
-
-.card-top {
-    display: flex;
-    justify-content: space-between;
-    color: #a7c7bd;
-}
-
-.card-icon {
-    font-size: 30px;
-    color: #00e5a0;
-}
-
-.balance {
-    margin-top: 35px;
-    margin-bottom: 30px;
-}
-
-.balance h1 {
-    font-size: 38px;
-    color: #00e5a0;
-    word-break: break-word;
-}
-
-.card-bottom {
-    display: flex;
-    justify-content: space-between;
-    color: #a7c7bd;
+    color: #888;
     font-size: 13px;
 }
 
-/* Transactions */
+/* Bank Card */
 
-.transaction-section {
-    background: #111b26;
-    border: 1px solid #202e3c;
-    padding: 30px;
-    border-radius: 20px;
-    margin-top: 35px;
-}
-
-.transaction-section h2 {
-    margin-bottom: 25px;
-    font-size: 21px;
-}
-
-.input-container {
-    margin-bottom: 20px;
-}
-
-.input-container label {
-    display: block;
+.card-area {
+    perspective: 1200px;
     margin-bottom: 12px;
-    color: #aab8c5;
+}
+
+.bank-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.65;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(.2,.8,.2,1);
+}
+
+.bank-card.flipped {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 22px;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: linear-gradient(135deg, #303030, #111111);
+    color: #fff;
+    border: 1px solid #d4ae62;
+    box-shadow: 0 12px 30px rgba(0,0,0,.2);
+}
+
+.card-front {
+    padding: 24px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.card-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.gold-logo {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: linear-gradient(135deg,#f4d58c,#a7782d);
+    color: #171717;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    font-weight: bold;
+    box-shadow: 0 3px 12px #000;
+}
+
+.card-brand strong {
+    display: block;
+    color: #e6c477;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.card-brand small {
+    display: block;
+    margin-top: 5px;
+    font-size: 9px;
+    color: #aaa;
+}
+
+.flip-btn {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #c9a65d;
+    background: rgba(255,255,255,.08);
+    color: #e6c477;
+    border-radius: 50%;
+    font-size: 23px;
+    cursor: pointer;
+    position: relative;
+    z-index: 5;
+}
+
+.card-chip {
+    width: 43px;
+    height: 32px;
+    background: linear-gradient(135deg,#e4c47d,#927039);
+    border-radius: 7px;
+    margin-top: 22px;
+    position: relative;
+    z-index: 2;
+}
+
+.card-number {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 22px;
+    color: #e6c477;
+    font-size: clamp(14px, 3.8vw, 23px);
+    font-weight: bold;
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 2;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 23px;
+    position: relative;
+    z-index: 2;
+}
+
+.card-footer small,
+.back-details small {
+    display: block;
+    color: #aaa;
+    font-size: 9px;
+    margin-bottom: 6px;
+}
+
+.card-footer strong {
+    color: #e6c477;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.card-watermark {
+    position: absolute;
+    right: 45px;
+    bottom: -55px;
+    font-size: 220px;
+    color: rgba(214,173,85,.06);
+    font-weight: bold;
+}
+
+/* Back of Card */
+
+.card-back {
+    transform: rotateY(180deg);
+    padding: 0;
+}
+
+.magnetic-strip {
+    height: 48px;
+    background: #050505;
+    margin-top: 25px;
+}
+
+.back-details {
+    padding: 20px 25px;
+}
+
+.back-details strong {
+    color: #e6c477;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+}
+
+.security-info {
+    display: flex;
+    gap: 55px;
+    margin-top: 25px;
+}
+
+.back-bottom {
+    display: flex;
+    justify-content: space-between;
+    position: absolute;
+    bottom: 20px;
+    left: 25px;
+    right: 25px;
+    color: #c9a65d;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.flip-hint {
+    text-align: center;
+    color: #999;
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+/* Balance */
+
+.balance-box {
+    margin-top: 25px;
+    padding: 25px;
+    background: linear-gradient(135deg,#04ae7d,#078b69);
+    color: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,150,105,.15);
+}
+
+.balance-heading {
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    color: #d9fff0;
+}
+
+.balance-heading span:last-child {
+    font-size: 25px;
+    color: #f5d58a;
+}
+
+.balance-box h2 {
+    font-size: clamp(25px,6vw,36px);
+    margin: 22px 0 12px;
+    word-break: break-word;
+}
+
+.balance-box small {
+    color: #d1f6e8;
+}
+
+/* Operations */
+
+.operations {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    margin-top: 22px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.04);
+}
+
+.operations h2,
+.history-heading h2 {
+    font-size: 19px;
+    margin-bottom: 22px;
+}
+
+.operations label {
+    display: block;
+    margin-bottom: 10px;
+    color: #777;
+    font-size: 13px;
 }
 
 input {
     width: 100%;
-    padding: 17px;
-    border: 1px solid #344454;
-    border-radius: 12px;
-    background: #0a121b;
-    color: white;
-    font-size: 16px;
+    padding: 16px;
+    border: 1px solid #ddd;
+    border-radius: 11px;
     outline: none;
+    font-size: 16px;
+    background: #fafafa;
 }
 
 input:focus {
-    border-color: #00e5a0;
+    border-color: #08a879;
 }
 
-input::placeholder {
-    color: #667586;
-}
-
-/* Buttons */
-
-.buttons {
+.action-buttons {
     display: flex;
-    gap: 15px;
+    gap: 12px;
+    margin-top: 17px;
 }
 
-button {
+.action-buttons button {
     flex: 1;
-    padding: 17px;
     border: none;
     border-radius: 12px;
+    padding: 16px 8px;
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
-    transition: 0.25s;
+    transition: .2s;
+}
+
+.action-buttons button span {
+    font-size: 21px;
+    margin-right: 5px;
 }
 
 .deposit-btn {
-    background: #00d99a;
-    color: #07140f;
+    background: #08a879;
+    color: white;
 }
 
 .withdraw-btn {
-    background: #263a4d;
-    color: white;
-    border: 1px solid #3a5268;
+    background: #222629;
+    color: #e6c477;
 }
 
-button:hover {
-    transform: translateY(-3px);
-    filter: brightness(1.15);
+.action-buttons button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
 }
 
-/* Message */
-
-.message-box {
-    margin-top: 22px;
-    padding: 15px;
-    background: #0a151d;
-    border-radius: 10px;
+#message {
+    margin-top: 18px;
     text-align: center;
-    color: #00e5a0;
-    font-size: 14px;
+    color: #079b70;
+    font-size: 13px;
+}
+
+/* History */
+
+.history-section {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-top: 22px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.04);
+}
+
+.history-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.history-heading h2 {
+    margin-bottom: 20px;
+}
+
+.history-heading span {
+    color: #999;
+    font-size: 11px;
+}
+
+.transaction-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.transaction-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 12px;
+    background: #f7f8f8;
+    border-radius: 12px;
+    gap: 10px;
+}
+
+.transaction-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.transaction-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.transaction-icon.in {
+    background: #d9f6eb;
+    color: #079c70;
+}
+
+.transaction-icon.out {
+    background: #f9e3e3;
+    color: #d34b4b;
+}
+
+.transaction-info strong {
+    display: block;
+    font-size: 13px;
+}
+
+.transaction-info small {
+    display: block;
+    color: #999;
+    margin-top: 5px;
+    font-size: 10px;
+}
+
+.transaction-amount {
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.transaction-amount.in {
+    color: #079c70;
+}
+
+.transaction-amount.out {
+    color: #d34b4b;
+}
+
+.empty-history {
+    text-align: center;
+    padding: 25px 5px;
+    color: #999;
+    font-size: 13px;
 }
 
 /* Footer */
 
 footer {
     text-align: center;
-    margin-top: 40px;
-    padding: 25px;
-    border-top: 1px solid #1d2935;
-    color: #7d8b99;
+    padding: 35px 10px 15px;
+    color: #999;
+}
+
+footer strong {
+    color: #a27b36;
+    letter-spacing: 2px;
+    font-size: 13px;
 }
 
 footer p {
-    margin-bottom: 8px;
-    color: #00e5a0;
-    letter-spacing: 2px;
+    margin: 8px 0;
+    font-size: 12px;
 }
 
-footer span {
-    font-size: 12px;
+footer small {
+    font-size: 10px;
 }
 
 /* Mobile */
 
-@media (max-width: 600px) {
-
-    .main-container {
-        padding: 20px 15px;
+@media (max-width: 420px) {
+    .app {
+        padding: 20px 13px;
     }
 
-    .welcome h1 {
-        font-size: 28px;
+    .card-front {
+        padding: 17px;
     }
 
-    .balance-card {
-        padding: 25px;
+    .card-chip {
+        margin-top: 16px;
     }
 
-    .balance h1 {
-        font-size: 28px;
+    .card-number {
+        margin-top: 17px;
     }
 
-    .transaction-section {
+    .card-footer {
+        margin-top: 18px;
+    }
+
+    .card-footer strong {
+        font-size: 9px;
+    }
+
+    .balance-box,
+    .operations,
+    .history-section {
         padding: 20px;
     }
 
-    .buttons {
-        flex-direction: column;
+    .security-info {
+        gap: 30px;
     }
-
-    .logo h2 {
-        font-size: 15px;
-    }
-
 }
