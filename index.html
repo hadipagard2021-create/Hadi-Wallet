@@ -1,101 +1,173 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Hadi Wallet</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <div class="main-container">
+<div class="app">
 
-        <header>
-            <div class="logo">
-                <span>H</span>
+    <header>
+        <div class="brand">
+            <div class="brand-logo">H</div>
+            <div>
                 <h2>HADI WALLET</h2>
+                <small>DIGITAL BANKING</small>
+            </div>
+        </div>
+        <span class="online">● Online</span>
+    </header>
+
+    <section class="welcome">
+        <p>Salam Hadi!</p>
+        <h1>Digital Account</h1>
+        <span>Modiriate hesab shoma</span>
+    </section>
+
+    <!-- Bank Card -->
+    <section class="card-area">
+
+        <div class="bank-card" id="bankCard">
+
+            <div class="card-face card-front">
+
+                <div class="card-header">
+                    <div class="card-brand">
+                        <div class="gold-logo">H</div>
+                        <div>
+                            <strong>HADI BANK</strong>
+                            <small>DIGITAL WALLET</small>
+                        </div>
+                    </div>
+                    <button class="flip-btn" onclick="flipCard()" aria-label="Show card details">◉</button>
+                </div>
+
+                <div class="card-chip"></div>
+
+                <div class="card-number">
+                    <span>5022</span>
+                    <span>****</span>
+                    <span>****</span>
+                    <span id="lastFour">2844</span>
+                </div>
+
+                <div class="card-footer">
+                    <div>
+                        <small>SAHEB HESAB</small>
+                        <strong>HADI PAGARD</strong>
+                    </div>
+                    <div>
+                        <small>EXPIRY DATE</small>
+                        <strong id="expiryFront">07/30</strong>
+                    </div>
+                </div>
+
+                <span class="card-watermark">H</span>
             </div>
 
-            <div class="status">
-                ● Online
-            </div>
-        </header>
+            <div class="card-face card-back">
 
-        <main>
+                <div class="magnetic-strip"></div>
 
-            <div class="welcome">
-                <p>Welcome Back!</p>
-                <h1>Digital Wallet</h1>
-                <span>Manage your money easily.</span>
-            </div>
+                <div class="back-details">
+                    <div>
+                        <small>SHOMARE KART</small>
+                        <strong id="fullCardNumber">5022 **** **** 2844</strong>
+                    </div>
 
-            <div class="balance-card">
-
-                <div class="card-top">
-                    <span>Kol Mojoodi</span>
-                    <span class="card-icon">◈</span>
+                    <div class="security-info">
+                        <div>
+                            <small>CVV2</small>
+                            <strong id="cvv">***</strong>
+                        </div>
+                        <div>
+                            <small>EXPIRY DATE</small>
+                            <strong id="expiryBack">07/30</strong>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="balance">
-                    <h1 id="balance">0 Toman</h1>
-                </div>
-
-                <div class="card-bottom">
-                    <span>Hadi Wallet</span>
-                    <span>**** **** **** 2026</span>
-                </div>
-
-            </div>
-
-            <div class="transaction-section">
-
-                <h2>Amaliyat Hesab</h2>
-
-                <div class="input-container">
-
-                    <label>Meghdar Morede Nazar</label>
-
-                    <input
-                        type="number"
-                        id="amount"
-                        placeholder="Mablagh ra vared konid..."
-                        min="1"
-                    >
-
-                </div>
-
-                <div class="buttons">
-
-                    <button class="deposit-btn" onclick="deposit()">
-                        ↑ Variz
-                    </button>
-
-                    <button class="withdraw-btn" onclick="withdraw()">
-                        ↓ Bardasht
-                    </button>
-
-                </div>
-
-                <div class="message-box">
-                    <p id="message">Be Hadi Wallet Khosh Amadid!</p>
+                <div class="back-bottom">
+                    <span>HADI WALLET</span>
+                    <span>SIMULATED CARD</span>
                 </div>
 
             </div>
+        </div>
 
-        </main>
+        <p class="flip-hint">Baraye didane etelaate kart roye cheshm bezan</p>
 
-        <footer>
-            <p>HADI WALLET © 2026</p>
-            <span>Digital Wallet Management System</span>
-        </footer>
+    </section>
 
-    </div>
+    <!-- Balance -->
+    <section class="balance-box">
+        <div class="balance-heading">
+            <span>Kol Mojoodi</span>
+            <span>✦</span>
+        </div>
 
-    <script src="script.js"></script>
+        <h2 id="balance">0 Toman</h2>
+
+        <small>Mojoodi hesab shoma</small>
+    </section>
+
+    <!-- Operations -->
+    <section class="operations">
+
+        <h2>Amaliyat Hesab</h2>
+
+        <label for="amount">Mablagh Morede Nazar</label>
+
+        <input
+            type="number"
+            id="amount"
+            min="1"
+            placeholder="Mablagh ra vared konid..."
+        >
+
+        <div class="action-buttons">
+            <button class="deposit-btn" onclick="deposit()">
+                <span>＋</span>
+                Variz
+            </button>
+
+            <button class="withdraw-btn" onclick="withdraw()">
+                <span>−</span>
+                Bardasht
+            </button>
+        </div>
+
+        <p id="message">Be Hadi Wallet Khosh Amadid!</p>
+
+    </section>
+
+    <!-- Transaction History -->
+    <section class="history-section">
+
+        <div class="history-heading">
+            <h2>Gardeshe Hesab</h2>
+            <span>10 Akharin Amaliyat</span>
+        </div>
+
+        <div id="transactionList" class="transaction-list">
+            <p class="empty-history">Hanooz تراکنشی sabt نشده ast!</p>
+        </div>
+
+    </section>
+
+    <footer>
+        <strong>HADI WALLET</strong>
+        <p>Designed for Hadi Pagard</p>
+        <small>Virtual Wallet - Educational Project</small>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
 
 </body>
 </html>
