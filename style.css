@@ -1,4 +1,3 @@
-```css
 * {
     margin: 0;
     padding: 0;
@@ -7,96 +6,267 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #101820, #1b2838);
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    background: #080d14;
     color: white;
+    min-height: 100vh;
 }
 
-.container {
-    width: 90%;
-    max-width: 420px;
-    background: #202d3b;
-    padding: 35px;
-    border-radius: 20px;
-    text-align: center;
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+.main-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 25px;
 }
 
-h1 {
-    font-size: 32px;
-    margin-bottom: 10px;
+/* Header */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 35px;
+    border-bottom: 1px solid #1d2935;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo span {
+    background: #00e5a0;
+    color: #08120e;
+    padding: 12px 17px;
+    border-radius: 12px;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo h2 {
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.status {
     color: #00e5a0;
+    font-size: 13px;
 }
 
-.container > p {
-    color: #b7c5d3;
+/* Welcome */
+
+.welcome {
+    margin-top: 45px;
     margin-bottom: 30px;
 }
 
-.balance-box {
-    background: #14202c;
-    padding: 25px;
-    border-radius: 15px;
-    margin-bottom: 25px;
-}
-
-.balance-box h3 {
-    color: #b7c5d3;
-    margin-bottom: 15px;
-}
-
-.balance-box h2 {
+.welcome p {
     color: #00e5a0;
-    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.welcome h1 {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.welcome span {
+    color: #81909f;
+}
+
+/* Balance Card */
+
+.balance-card {
+    background: linear-gradient(135deg, #123d36, #071e2b, #14283b);
+    border: 1px solid #245b50;
+    border-radius: 22px;
+    padding: 35px;
+    min-height: 220px;
+    box-shadow: 0 15px 40px rgba(0, 229, 160, 0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+.balance-card::after {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border: 1px solid rgba(0, 229, 160, 0.15);
+    border-radius: 50%;
+    right: -60px;
+    top: -70px;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    color: #a7c7bd;
+}
+
+.card-icon {
+    font-size: 30px;
+    color: #00e5a0;
+}
+
+.balance {
+    margin-top: 35px;
+    margin-bottom: 30px;
+}
+
+.balance h1 {
+    font-size: 38px;
+    color: #00e5a0;
+    word-break: break-word;
+}
+
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    color: #a7c7bd;
+    font-size: 13px;
+}
+
+/* Transactions */
+
+.transaction-section {
+    background: #111b26;
+    border: 1px solid #202e3c;
+    padding: 30px;
+    border-radius: 20px;
+    margin-top: 35px;
+}
+
+.transaction-section h2 {
+    margin-bottom: 25px;
+    font-size: 21px;
+}
+
+.input-container {
+    margin-bottom: 20px;
+}
+
+.input-container label {
+    display: block;
+    margin-bottom: 12px;
+    color: #aab8c5;
 }
 
 input {
     width: 100%;
-    padding: 14px;
-    border: 1px solid #46596c;
-    border-radius: 10px;
-    background: #14202c;
+    padding: 17px;
+    border: 1px solid #344454;
+    border-radius: 12px;
+    background: #0a121b;
     color: white;
     font-size: 16px;
-    margin-bottom: 15px;
     outline: none;
 }
 
+input:focus {
+    border-color: #00e5a0;
+}
+
+input::placeholder {
+    color: #667586;
+}
+
+/* Buttons */
+
+.buttons {
+    display: flex;
+    gap: 15px;
+}
+
 button {
-    width: 100%;
-    padding: 13px;
+    flex: 1;
+    padding: 17px;
     border: none;
-    border-radius: 10px;
-    background: #00c98b;
-    color: #102019;
+    border-radius: 12px;
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
-    margin-bottom: 10px;
-    transition: 0.3s;
+    transition: 0.25s;
+}
+
+.deposit-btn {
+    background: #00d99a;
+    color: #07140f;
+}
+
+.withdraw-btn {
+    background: #263a4d;
+    color: white;
+    border: 1px solid #3a5268;
 }
 
 button:hover {
-    background: #00efa6;
-    transform: translateY(-2px);
+    transform: translateY(-3px);
+    filter: brightness(1.15);
 }
 
-.refresh {
-    background: #3285d5;
-    color: white;
-}
+/* Message */
 
-.refresh:hover {
-    background: #49a0f4;
-}
-
-#message {
-    margin-top: 15px;
-    font-size: 14px;
+.message-box {
+    margin-top: 22px;
+    padding: 15px;
+    background: #0a151d;
+    border-radius: 10px;
+    text-align: center;
     color: #00e5a0;
-    word-wrap: break-word;
+    font-size: 14px;
 }
-```
+
+/* Footer */
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 25px;
+    border-top: 1px solid #1d2935;
+    color: #7d8b99;
+}
+
+footer p {
+    margin-bottom: 8px;
+    color: #00e5a0;
+    letter-spacing: 2px;
+}
+
+footer span {
+    font-size: 12px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .main-container {
+        padding: 20px 15px;
+    }
+
+    .welcome h1 {
+        font-size: 28px;
+    }
+
+    .balance-card {
+        padding: 25px;
+    }
+
+    .balance h1 {
+        font-size: 28px;
+    }
+
+    .transaction-section {
+        padding: 20px;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    .logo h2 {
+        font-size: 15px;
+    }
+
+}
