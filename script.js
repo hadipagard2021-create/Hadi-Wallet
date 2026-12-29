@@ -1,4 +1,4 @@
-```javascript
+javascript
 let balance = Number(localStorage.getItem("walletBalance")) || 0;
 
 function showBalance() {
